@@ -1,0 +1,3 @@
+# <cask> <Apple Team ID>: the developer each cask's app must be signed by.
+# scripts/check-signing.sh fails if a release is signed by anyone else.
+snatch 4PA764VSFN

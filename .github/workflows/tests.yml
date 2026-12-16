@@ -1,0 +1,49 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # bump.yml starts this on its pull requests: GitHub doesn't run
+  # pull_request workflows for PRs opened with GITHUB_TOKEN.
+  workflow_dispatch:
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  casks:
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      - name: Set up Homebrew
+        id: homebrew
+        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+
+      - name: Style
+        run: brew style "${TAP}"
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+
+      - name: Audit
+        # Being behind upstream is fine here: bump.yml handles new versions.
+        run: brew audit --cask --online --except=livecheck_version --tap="${TAP}"
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+
+      - name: Install, check signature, uninstall
+        run: |
+          for file in Casks/*.rb; do
+            cask=$(basename "${file}" .rb)
+            brew install --cask "${TAP}/${cask}"
+            app=$(brew info --cask --json=v2 "${TAP}/${cask}" |
+              jq -r '[.casks[0].artifacts[].app? // empty | .[] | strings][0]')
+            scripts/check-signing.sh "${cask}" "/Applications/${app}"
+            brew uninstall --cask "${TAP}/${cask}"
+          done
+        env:
+          TAP: ${{ steps.homebrew.outputs.tap-name }}

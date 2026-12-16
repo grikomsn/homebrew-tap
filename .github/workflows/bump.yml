@@ -1,0 +1,55 @@
+name: bump
+
+# Opens a pull request for every package with a new upstream release.
+
+on:
+  schedule:
+    - cron: "35 1 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: bump
+
+defaults:
+  run:
+    shell: bash -xeuo pipefail {0}
+
+jobs:
+  bump:
+    runs-on: macos-26
+    permissions:
+      actions: write # start tests.yml
+      contents: write # push the bump branch
+      pull-requests: write
+    steps:
+      - name: Set up Homebrew
+        id: homebrew
+        uses: Homebrew/actions/setup-homebrew@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+
+      - name: Set up git
+        id: git
+        uses: Homebrew/actions/git-user-config@9938643fc0d849caeb9950072e7d54294e160eb2 # 2026.12.14.1
+
+      - name: Open pull requests for new versions
+        run: brew bump --no-fork --open-pr --tap="${TAP}"
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOMEBREW_GIT_COMMITTER_NAME: ${{ steps.git.outputs.name }}
+          HOMEBREW_GIT_COMMITTER_EMAIL: ${{ steps.git.outputs.email }}
+          TAP: ${{ steps.homebrew.outputs.tap-name }}
+
+      - name: Test the pull requests
+        run: |
+          gh pr list --app github-actions --json headRefName,headRefOid \
+            --jq '.[] | "\(.headRefName) \(.headRefOid)"' |
+            while read -r branch sha; do
+              runs=$(gh run list --workflow tests.yml --event workflow_dispatch \
+                --commit "${sha}" --json databaseId --jq length)
+              if [[ "${runs}" == 0 ]]; then
+                gh workflow run tests.yml --ref "${branch}"
+              fi
+            done
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
