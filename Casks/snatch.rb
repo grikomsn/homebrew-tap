@@ -1,6 +1,6 @@
 cask "snatch" do
-  version "0.5.7"
-  sha256 "b7f0f4429987060dc7ca873b23b56b06529752a5f98ae9c247fd2caa38cfcf2d"
+  version "0.6.0"
+  sha256 "ac6c294681f8899e89fa0195b84ea6b2d55a2bddeb9332b432b15ece4fda41c2"
 
   url "https://github.com/pmndre/snatch/releases/download/v#{version}/Snatch-#{version}-universal.zip"
   name "Snatch"
