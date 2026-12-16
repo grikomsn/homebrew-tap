@@ -41,8 +41,9 @@ jobs:
 
       - name: Test the pull requests
         run: |
-          gh pr list --app github-actions --json headRefName,headRefOid \
-            --jq '.[] | "\(.headRefName) \(.headRefOid)"' |
+          gh pr list --json headRefName,headRefOid,isCrossRepository --jq '.[]
+            | select(.isCrossRepository == false and (.headRefName | startswith("bump-")))
+            | "\(.headRefName) \(.headRefOid)"' |
             while read -r branch sha; do
               runs=$(gh run list --workflow tests.yml --event workflow_dispatch \
                 --commit "${sha}" --json databaseId --jq length)
