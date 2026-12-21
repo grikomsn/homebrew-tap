@@ -15,6 +15,7 @@ cask "grikomsn/tap/snatch", trusted: true
 
 | Cask | App |
 | --- | --- |
+| `isocast` | [Isocast](https://github.com/anomalyco/isocast), a screen recorder and streaming app that saves every source as its own file. It also updates itself |
 | `snatch` | [Snatch](https://github.com/pmndre/snatch), a macOS firewall, encrypted DNS proxy and WireGuard VPN |
 
 The apps belong to their own developers. This repo only says where to download them.
