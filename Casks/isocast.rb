@@ -1,6 +1,6 @@
 cask "isocast" do
-  version "0.0.11"
-  sha256 "6f4e2d852b8c1e7b8a4692cdb3b6f074783a1274caa394c390a899b14309451e"
+  version "0.0.15"
+  sha256 "433c72cbb03e056b8ac1fb6d863565ace3e79d7f94effd4822070f4d072afe85"
 
   url "https://github.com/anomalyco/isocast/releases/download/v#{version}/Isocast-#{version}-arm64.dmg"
   name "Isocast"
