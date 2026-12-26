@@ -17,5 +17,7 @@ fi
 
 requirement="anchor apple generic and certificate leaf[subject.OU] = \"${team}\""
 codesign --verify --deep --strict -R="${requirement}" "${app}"
-xcrun stapler validate -q "${app}"
+# Ask Apple rather than look for a stapled ticket: some developers staple only
+# the disk image, not the app inside it.
+codesign --verify --strict -R="notarized" --check-notarization "${app}"
 echo "${cask}: notarized and signed by ${team}"
