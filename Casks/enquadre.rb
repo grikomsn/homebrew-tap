@@ -1,9 +1,9 @@
 cask "enquadre" do
   arch arm: "arm64", intel: "x64"
 
-  version "0.1.21"
-  sha256 arm:   "a749ac5b4cc60f26e74b85530973348a96c93092bf0c09d6b73647116fbb10e2",
-         intel: "d314da41c0765359b6492dcbdc7e5c0f722e7ad382bb85db5abc635d85833cd7"
+  version "0.1.22"
+  sha256 arm:   "58a0eb0654e92a92b917c5cccfcfec80241d36f62a888f78b2c8ead94d2f10ff",
+         intel: "b317f608673fdf7cdeac43f6c651e422bfb035a1a02699d56a45da9072667f6f"
 
   url "https://github.com/Microck/enquadre/releases/download/v#{version}/enquadre-#{version}-macos-#{arch}.dmg"
   name "Enquadre"
