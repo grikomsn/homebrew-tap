@@ -15,6 +15,7 @@ cask "grikomsn/tap/snatch", trusted: true
 
 | Cask | App |
 | --- | --- |
+| `bleed` | [Bleed](https://github.com/anomalyco/bleed), a design tool for layout, photo editing, shaders and code. Alpha releases. It also updates itself |
 | `enquadre` | [Enquadre](https://github.com/Microck/enquadre), a small offline screenshot and annotation tool |
 | `isocast` | [Isocast](https://github.com/anomalyco/isocast), a screen recorder and streaming app that saves every source as its own file. It also updates itself |
 | `snatch` | [Snatch](https://github.com/pmndre/snatch), a macOS firewall, encrypted DNS proxy and WireGuard VPN |
