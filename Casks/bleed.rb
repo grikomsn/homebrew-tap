@@ -1,6 +1,6 @@
 cask "bleed" do
-  version "0.1.0-alpha.14"
-  sha256 "e68be045c130da017219fe3bdfee8244f10da7c1336e93efddd0efa2949ad890"
+  version "0.1.0-alpha.15"
+  sha256 "2e228f4a5c613df5680053cf77e3c7afcd20d0903b1bfeb54c1ade18b41a3bb6"
 
   url "https://github.com/anomalyco/bleed/releases/download/v#{version}/Bleed-macos-arm64.zip"
   name "Bleed"
